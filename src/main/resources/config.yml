@@ -1,0 +1,81 @@
+# ʟᴇᴍᴏɴᴄʟᴇᴀʀʟᴀɢ ᴄᴏɴꜰɪɢᴜʀᴀᴛɪᴏɴ
+
+prefix: "&6&lʟᴇᴍᴏɴᴄʟᴇᴀʀʟᴀɢ &8» &7"
+
+# Ready-to-use command names & aliases (edit and run /lclearlag reload or restart)
+commands:
+  # Primary quick command used by /lclearlag
+  quick-command: "lclearlag"
+  # Extra command aliases registered automatically
+  extra-aliases:
+    - "lclag"
+    - "clearlag"
+
+# Smooth MSPT & TPS settings
+mspt-monitor:
+  enabled: true
+  # Check interval in server ticks (20 ticks = 1 second)
+  check-interval-ticks: 20
+  # Smooth MSPT when above this value (ms)
+  emergency-mspt-threshold: 45.0
+  # Cooldown in seconds between auto spike clears
+  emergency-cooldown-seconds: 15
+  # Clear ground items during MSPT spike
+  clear-items-on-spike: true
+  # Clear lag entities during MSPT spike
+  clear-lag-entities-on-spike: true
+  # Suppress rapid redstone clocks during MSPT spike
+  suppress-redstone-on-spike: true
+
+# Bottom/Boss bot bar display when running /lclearlag or clearing lag
+bot-bar:
+  enabled: true
+  # Display mode: BOSSBAR or ACTIONBAR
+  mode: "BOSSBAR"
+  # Duration in seconds before resetting/hiding bar
+  duration-seconds: 8
+  # BossBar color when mode is BOSSBAR: PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE
+  bossbar-color: "GREEN"
+  # BossBar style: SOLID, SEGMENTED_6, SEGMENTED_10, SEGMENTED_12, SEGMENTED_20
+  bossbar-style: "SOLID"
+  # Placeholders available: {tps}, {mspt}, {memory_used}, {memory_max}, {empty_chunks}, {remaining_items}
+  text: "&6&lʟᴇᴍᴏɴ ʙᴏᴛ ʙᴀʀ &8| &aᴛᴘꜱ: &f{tps} &8| &eᴍꜱᴘᴛ: &f{mspt}ᴍꜱ &8| &bᴍᴇᴍ: &f{memory_used}/{memory_max}ᴍʙ &8| &dᴇᴍᴘᴛʏ: &f{empty_chunks} &8| &cɪᴛᴇᴍꜱ: &f{remaining_items}"
+
+# Item drop cleaner settings
+item-drop-cleaner:
+  enabled: true
+  # Max dropped items allowed per chunk
+  max-items-per-chunk: 64
+  # Max dropped items allowed across world
+  max-total-world-items: 800
+  # Check interval in ticks
+  check-interval-ticks: 40
+  # Protected materials that will never be cleared
+  protected-materials:
+    - NETHER_STAR
+    - DRAGON_EGG
+    - ELYTRA
+    - BEACON
+    - SHULKER_BOX
+
+# Redstone limiter settings
+redstone-limiter:
+  enabled: true
+  # Max redstone updates per chunk per window
+  max-updates-per-window: 120
+  # Window in ticks
+  window-ticks: 20
+  # Break rapid redstone when exceeding limit
+  pop-excess-redstone: true
+
+# Ready-to-use messages & command options
+messages:
+  emergency-cleared: "&c&lᴍꜱᴘᴛ ꜱᴘɪᴋᴇ ᴅᴇᴛᴇᴄᴛᴇᴅ &8(&f{mspt}ᴍꜱ&8) &7- ᴄʟᴇᴀʀᴇᴅ &e{items} ɪᴛᴇᴍꜱ &7& &d{entities} ᴇɴᴛɪᴛɪᴇꜱ &7(ᴛᴘꜱ: &a{tps}&7)"
+  chunk-items-cleaned: "&7ᴄʟᴇᴀʀᴇᴅ &e{count} &7ᴇxᴄᴇꜱꜱ ᴅʀᴏᴘᴘᴇᴅ ɪᴛᴇᴍꜱ ꜰʀᴏᴍ ᴀ ᴄʜᴜɴᴋ ꜰᴏʀ ꜱᴍᴏᴏᴛʜ ᴍꜱᴘᴛ."
+  world-items-cleaned: "&7ᴄʟᴇᴀʀᴇᴅ &e{count} &7ᴇxᴄᴇꜱꜱ ᴅʀᴏᴘᴘᴇᴅ ɪᴛᴇᴍꜱ ᴛᴏ ᴋᴇᴇᴘ ᴍꜱᴘᴛ & ᴛᴘꜱ ꜱᴍᴏᴏᴛʜ."
+  redstone-lag-stopped: "&6ʀᴇᴅꜱᴛᴏɴᴇ ꜰᴀʀᴍ/ᴄʟᴏᴄᴋ ꜱᴘɪᴋᴇ ᴅᴇᴛᴇᴄᴛᴇᴅ &8(&e{updates} ᴜᴘᴅᴀᴛᴇꜱ&8) &7- ꜱᴜᴘᴘʀᴇꜱꜱᴇᴅ & ᴄʟᴇᴀʀᴇᴅ ᴛᴏ ᴘʀᴏᴛᴇᴄᴛ ᴍꜱᴘᴛ."
+  manual-clear-done: "&aᴍᴀɴᴜᴀʟ ᴄʟᴇᴀʀ ᴄᴏᴍᴘʟᴇᴛᴇ: &7ʀᴇᴍᴏᴠᴇᴅ &e{items} &7ɪᴛᴇᴍꜱ ᴀɴᴅ &d{entities} &7ᴇɴᴛɪᴛɪᴇꜱ."
+  reloaded: "&aʟᴇᴍᴏɴᴄʟᴇᴀʀʟᴀɢ ᴄᴏɴꜰɪɢᴜʀᴀᴛɪᴏɴ ʀᴇʟᴏᴀᴅᴇᴅ."
+  no-permission: "&cʏᴏᴜ ᴅᴏ ɴᴏᴛ ʜᴀᴠᴇ ᴘᴇʀᴍɪꜱꜱɪᴏɴ ᴛᴏ ᴜꜱᴇ ᴛʜɪꜱ ᴄᴏᴍᴍᴀɴᴅ."
+  # Ready-to-use command options list shown to admins
+  command-options: "&7ᴄᴏᴍᴍᴀɴᴅꜱ: &e/ʟᴄʟᴇᴀʀʟᴀɢ &8| &e/ʟᴄʟᴇᴀʀʟᴀɢ ʀᴇʟᴏᴀᴅ &8| &e/ʟᴄʟᴇᴀʀʟᴀɢ ᴄʟᴇᴀʀ &8| &e/ʟᴄʟᴇᴀʀʟᴀɢ ꜱᴛᴀᴛᴜꜱ &8| &e/ʟᴄʟᴇᴀʀʟᴀɢ ʙᴏᴛʙᴀʀ"
