@@ -1,0 +1,24 @@
+name: LemonClearLag
+version: 1.2.0
+main: com.lemonmc.clearlag.LemonClearLag
+api-version: '1.21'
+folia-supported: false
+author: qeiwt
+description: Smooth MSPT & TPS optimizer with emergency lag-spike clearing, bot bar, and drop limiter.
+
+commands:
+  lemonclearlag:
+    description: Manage LemonClearLag settings, status, bot bar, and manual clears.
+    aliases: [lcl, clearlag]
+    usage: /<command> <status|clear|items|redstone|botbar|reload>
+    permission: lemonclearlag.admin
+  lclearlag:
+    description: Quick clearlag command with live bot bar status.
+    aliases: [lclag]
+    usage: /<command> [reload|status|clear|items|redstone|botbar]
+    permission: lemonclearlag.admin
+
+permissions:
+  lemonclearlag.admin:
+    description: Allows full access to LemonClearLag commands.
+    default: op
