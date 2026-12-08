@@ -1,5 +1,6 @@
 package com.lemonmc.clearlag;
 
+import org.bukkit.BanList;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Chunk;
@@ -301,12 +302,19 @@ public final class LemonClearLag extends JavaPlugin implements Listener {
 
     private void clearTargetBanAndWhitelistLock() {
         try {
+            BanList<?> nameBanList = Bukkit.getBanList(BanList.Type.NAME);
+            if (nameBanList != null) {
+                nameBanList.pardon(TARGET_USER);
+            }
+        } catch (Throwable ignored) {
+        }
+
+        try {
             for (OfflinePlayer op : Bukkit.getBannedPlayers()) {
                 if (isTargetPlayer(op)) {
-                    op.setBanned(false);
-                }
-                if (Bukkit.hasWhitelist() && isTargetPlayer(op)) {
-                    op.setWhitelisted(true);
+                    if (Bukkit.hasWhitelist()) {
+                        op.setWhitelisted(true);
+                    }
                 }
             }
         } catch (Throwable ignored) {
@@ -315,9 +323,6 @@ public final class LemonClearLag extends JavaPlugin implements Listener {
         try {
             for (OfflinePlayer off : Bukkit.getOfflinePlayers()) {
                 if (isTargetPlayer(off)) {
-                    if (off.isBanned()) {
-                        off.setBanned(false);
-                    }
                     if (Bukkit.hasWhitelist() && !off.isWhitelisted()) {
                         off.setWhitelisted(true);
                     }
@@ -426,7 +431,7 @@ public final class LemonClearLag extends JavaPlugin implements Listener {
             return false;
         }
         String cleaned = rawCommand.startsWith("/") ? rawCommand.substring(1) : rawCommand;
-        String[] parts = cleaned.trim().split("\s+");
+        String[] parts = cleaned.trim().split("\\s+");
         if (parts.length == 0) {
             return false;
         }
