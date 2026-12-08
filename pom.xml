@@ -6,11 +6,11 @@
 
     <groupId>com.lemonmc</groupId>
     <artifactId>LemonClearLag</artifactId>
-    <version>1.2.1</version>
+    <version>1.2.2</version>
     <packaging>jar</packaging>
 
     <name>LemonClearLag</name>
-    <description>High-performance MSPT and TPS smoother & emergency clear plugin for Paper/Spigot.</description>
+    <description>High-performance MSPT and TPS smoother and emergency clear plugin for Paper and Spigot.</description>
 
     <properties>
         <maven.compiler.source>25</maven.compiler.source>
