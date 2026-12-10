@@ -1,0 +1,49 @@
+# Lemon Clear Lag 1.21.11 Clean Config
+
+prefix: "&6ʟᴇᴍᴏɴ ᴄʟᴇᴀʀ ʟᴀɢ &8» &7"
+
+auto-clear:
+  enabled: true
+  interval-seconds: 180
+  warning-seconds-before: 10
+  clear-items: true
+  clear-lag-entities: true
+  smooth-ping-and-chunks: true
+
+mspt-monitor:
+  enabled: true
+  check-interval-ticks: 20
+  emergency-mspt-threshold: 45.0
+  emergency-cooldown-seconds: 20
+  clear-items-on-spike: true
+  clear-lag-entities-on-spike: true
+  suppress-redstone-on-spike: true
+
+item-drop-cleaner:
+  enabled: true
+  max-items-per-chunk: 64
+  max-total-world-items: 800
+  check-interval-ticks: 40
+  protected-materials:
+    - NETHER_STAR
+    - DRAGON_EGG
+    - ELYTRA
+    - BEACON
+    - SHULKER_BOX
+
+redstone-limiter:
+  enabled: true
+  max-updates-per-window: 120
+  window-ticks: 20
+  pop-excess-redstone: true
+
+messages:
+  countdown-warning: "&7ᴄʟᴇᴀʀ ɪɴ &e{seconds}ꜱ"
+  auto-cleared: "&aᴄʟᴇᴀʀᴇᴅ &f{items} &7ɪᴛᴇᴍꜱ, &f{entities} &7ᴇɴᴛɪᴛɪᴇꜱ &8| &bᴘɪɴɢ &f{avg_ping}ᴍꜱ &8| &eᴍꜱᴘᴛ &f{mspt}ᴍꜱ &8| &aᴛᴘꜱ &f{tps}"
+  emergency-cleared: "&eᴍꜱᴘᴛ &f{mspt}ᴍꜱ &8» &7ᴄʟᴇᴀʀᴇᴅ &f{items} &7ɪᴛᴇᴍꜱ, &f{entities} &7ᴇɴᴛɪᴛɪᴇꜱ"
+  chunk-items-cleaned: ""
+  world-items-cleaned: ""
+  redstone-lag-stopped: ""
+  manual-clear-done: "&aᴄʟᴇᴀʀᴇᴅ &f{items} &7ɪᴛᴇᴍꜱ, &f{entities} &7ᴇɴᴛɪᴛɪᴇꜱ &8| &bᴘɪɴɢ &f{avg_ping}ᴍꜱ &8| &eᴍꜱᴘᴛ &f{mspt}ᴍꜱ"
+  reloaded: "&aᴄᴏɴꜰɪɢ ʀᴇʟᴏᴀᴅᴇᴅ."
+  no-permission: "&cɴᴏ ᴘᴇʀᴍɪꜱꜱɪᴏɴ."

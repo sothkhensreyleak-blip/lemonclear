@@ -1,0 +1,23 @@
+name: LemonClearLag
+version: 1.3.6
+main: com.lemonmc.clearlag.LemonClearLag
+api-version: '1.21'
+author: qeiwt
+description: Clean small-caps clear lag plugin for Minecraft 1.21.11.
+
+commands:
+  lemonclearlag:
+    description: LemonClearLag command.
+    aliases: [lcl, clearlag]
+    usage: /<command> [status|clear|items|redstone|reload]
+    permission: lemonclearlag.admin
+  lclearlag:
+    description: Quick LemonClearLag command.
+    aliases: [lclag]
+    usage: /<command> [status|clear|items|redstone|reload]
+    permission: lemonclearlag.admin
+
+permissions:
+  lemonclearlag.admin:
+    description: Allows access to LemonClearLag commands.
+    default: op
